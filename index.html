@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G-STAR 2026 | 옥외 전시장 지도 기반 부스 배정 시스템</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+  <!-- 상단 헤더 -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-badge">G-STAR 2026</div>
+        <h1 class="brand-title">옥외 전시장 체험존 지도 배정 시스템</h1>
+        <span class="badge-tag">제1전시장 대형 부스 5개사 전용</span>
+      </div>
+      <div class="header-status">
+        <div class="status-pill">
+          <i data-lucide="map-pin" class="icon-sm"></i>
+          <span>잔여 옥외 구역: <strong id="remaining-count">5</strong> / 5자리</span>
+        </div>
+        <button type="button" class="btn-reset" id="btn-reset-demo">
+          <i data-lucide="rotate-ccw" class="icon-sm"></i>
+          <span>초기화</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 워크스페이스 -->
+  <main class="main-container">
+    <div class="workspace-grid">
+
+      <!-- 좌측: 실제 BEXCO 전시장 평면도 기반 인터랙티브 맵 -->
+      <section class="card map-section">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">BEXCO BTC 제1전시장 · 옥외 전시장 실제 배치도</h2>
+            <p class="card-subtitle">제1전시장 대형 부스(5곳) 신청 기업에 한해 하단 <strong>옥외 전시장 5개 구역</strong> 중 원하는 위치를 배정받을 수 있습니다.</p>
+          </div>
+          <div class="legend-list">
+            <span class="legend-item"><i class="dot dot-available"></i>선택 가능</span>
+            <span class="legend-item"><i class="dot dot-selected"></i>현재 선택</span>
+            <span class="legend-item"><i class="dot dot-occupied"></i>배정 완료</span>
+          </div>
+        </div>
+
+        <!-- 실제 전시장 지도 영역 -->
+        <div class="venue-map-wrapper">
+          <div class="venue-map-canvas">
+            <!-- 지도 상단 필터/도로 안내 -->
+            <div class="map-top-bar">
+              <div class="map-filter-pills">
+                <span class="filter-pill active">대형 부스 5개사 연계 배치</span>
+                <span class="filter-pill">편의시설 · 출입구</span>
+                <span class="filter-pill">실시간 실내 혼잡도: <strong id="indoor-congestion-text" class="text-danger">92%</strong></span>
+              </div>
+              <div class="road-label">APEC-ro 방면 →</div>
+            </div>
+
+            <!-- 상단: BTC 제1전시장 평면도 -->
+            <div class="exhibition-hall-1">
+              <div class="hall-1-title">BTC 제1전시장 / Exhibition Center 1</div>
+
+              <div class="hall-1-booths">
+                <!-- 좌측 대형 부스 1 -->
+                <div class="booth-box tall-left major-slot" data-major-index="0">
+                  <span class="booth-label">대형 부스 1</span>
+                  <span class="major-sub">미배정</span>
+                </div>
+
+                <!-- 중앙 상단/중단/하단 구역 -->
+                <div class="hall-1-center">
+                  <div class="center-top-row">
+                    <!-- 상단 대형 부스 2, 3, 4 -->
+                    <div class="booth-box wide-top major-slot" data-major-index="1">
+                      <span class="booth-label">대형 부스 2</span>
+                      <span class="major-sub">미배정</span>
+                    </div>
+                    <div class="booth-box wide-top major-slot" data-major-index="2">
+                      <span class="booth-label">대형 부스 3</span>
+                      <span class="major-sub">미배정</span>
+                    </div>
+                    <div class="booth-box wide-top major-slot" data-major-index="3">
+                      <span class="booth-label">대형 부스 4</span>
+                      <span class="major-sub">미배정</span>
+                    </div>
+                  </div>
+
+                  <div class="center-mid-row">
+                    <div class="booth-box mid">콘솔게임공동관</div>
+                    <div class="booth-box mid">G-SHOP · 두마루</div>
+                    <div class="booth-box mid">YHKT · 몬스터에너지</div>
+                    <div class="booth-box mid">SBS아카데미 · 디지텍고</div>
+                    <div class="booth-box mid">경남글로벌게임센터</div>
+                  </div>
+
+                  <div class="center-bot-row">
+                    <div class="booth-box bot">한국IT · 동원대</div>
+                    <div class="booth-box bot">대전전자통신고 · 센추리</div>
+                    <div class="booth-box bot">일반 참가사 구역</div>
+                    <div class="booth-box bot">한국콘텐츠진흥원</div>
+                  </div>
+                </div>
+
+                <!-- 우측 대형 부스 5 -->
+                <div class="booth-box tall-right major-slot" data-major-index="4">
+                  <span class="booth-label">대형 부스 5</span>
+                  <span class="major-sub">미배정</span>
+                </div>
+              </div>
+
+              <!-- 제1전시장 하단 편의시설 및 출입구 라인 -->
+              <div class="hall-1-facilities">
+                <span class="facility-item"><i data-lucide="user" class="icon-xs"></i> 화장실</span>
+                <span class="facility-item"><i data-lucide="coffee" class="icon-xs"></i> 스타벅스</span>
+                <span class="facility-item"><i data-lucide="shield-alert" class="icon-xs"></i> 고용안전지원센터</span>
+                <span class="facility-item highlight-gate"><i data-lucide="door-open" class="icon-xs"></i> 벡스코 현장지원센터 · 중앙 출입구</span>
+                <span class="facility-item"><i data-lucide="store" class="icon-xs"></i> GS편의점</span>
+                <span class="facility-item"><i data-lucide="coffee" class="icon-xs"></i> 도피오 커피</span>
+              </div>
+            </div>
+
+            <!-- 중앙 보행광장 및 동선 연결부 -->
+            <div class="plaza-walkway">
+              <div class="walkway-gate">
+                <i data-lucide="arrow-down-up" class="icon-xs"></i>
+                <span>서측 연결 통로</span>
+              </div>
+              <div class="walkway-gate main">
+                <i data-lucide="chevrons-down" class="icon-sm"></i>
+                <span>제1전시장 ↔ 옥외 전시장 메인 보행 광장</span>
+                <i data-lucide="chevrons-up" class="icon-sm"></i>
+              </div>
+              <div class="walkway-gate">
+                <i data-lucide="arrow-down-up" class="icon-xs"></i>
+                <span>동측 원형 광장 통로</span>
+              </div>
+            </div>
+
+            <!-- 하단: 실제 지도 형태의 초록색 옥외 전시장 (5개 부스 위치) -->
+            <div class="outdoor-ground-map">
+              <div class="outdoor-ground-label">
+                <i data-lucide="tent" class="icon-sm"></i>
+                <span>옥외 전시장 (BEXCO 야외광장)</span>
+              </div>
+
+              <!-- 상단 열 3개 구역 (OUT-01, OUT-02, OUT-03) -->
+              <div class="outdoor-row-top">
+                <button type="button" class="map-slot-btn" data-slot-id="OUT-01" id="map-btn-OUT-01"></button>
+                <button type="button" class="map-slot-btn" data-slot-id="OUT-02" id="map-btn-OUT-02"></button>
+                <button type="button" class="map-slot-btn" data-slot-id="OUT-03" id="map-btn-OUT-03"></button>
+              </div>
+
+              <!-- 하단 열 2개 구역 (OUT-04, OUT-05) -->
+              <div class="outdoor-row-bottom">
+                <button type="button" class="map-slot-btn" data-slot-id="OUT-04" id="map-btn-OUT-04"></button>
+                <button type="button" class="map-slot-btn" data-slot-id="OUT-05" id="map-btn-OUT-05"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 지도 하단 실시간 위치 미리보기 바 -->
+          <div class="map-preview-bar" id="map-preview-bar">
+            <div class="preview-badge">위치 미리보기</div>
+            <p id="preview-bar-text">옥외 전시장의 초록색 구역 위 직사각형 부스(5곳)에 마우스를 올리거나 클릭하면 주변 시설과 동선 정보가 표시됩니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 우측: 기업명 직접 입력 및 위치 상세 확인/배정 패널 -->
+      <aside class="card control-section">
+        <!-- Step 1: 참여 기업명 직접 입력 -->
+        <div class="step-block">
+          <div class="step-header">
+            <span class="step-num">STEP 1</span>
+            <h3>참여 기업명 입력</h3>
+          </div>
+          <p class="step-desc">제1전시장 대형 부스(5곳)를 신청한 기업명을 직접 입력해주세요.</p>
+
+          <div class="custom-company-input">
+            <input type="text" id="custom-company-field" placeholder="기업명을 입력하세요 (예: 넥슨, 크래프톤)" maxlength="20" />
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- Step 2: 지도에서 선택한 위치 상세 확인 -->
+        <div class="step-block">
+          <div class="step-header">
+            <span class="step-num">STEP 2</span>
+            <h3>선택한 옥외 위치 상세 확인</h3>
+          </div>
+
+          <div id="slot-detail-empty" class="empty-selection-box">
+            <i data-lucide="map-pinned" class="icon-lg"></i>
+            <p>좌측 전시장 지도에서<br /><strong>옥외 전시장 내 원하는 자리</strong>를 직접 클릭해 위치를 확인하세요.</p>
+          </div>
+
+          <div id="slot-detail-card" class="selected-slot-card hidden">
+            <div class="selected-slot-top">
+              <div>
+                <span class="slot-code-badge" id="detail-code">OUT-01</span>
+                <h4 class="slot-title" id="detail-name">옥외 좌측 상단 구역</h4>
+              </div>
+              <span class="slot-status-chip" id="detail-status-chip">배정 가능</span>
+            </div>
+
+            <!-- 위치 입지 및 주변 환경 요약 -->
+            <div class="location-context-box">
+              <div class="loc-item">
+                <i data-lucide="compass" class="icon-xs"></i>
+                <span id="detail-location-desc">스타벅스·서측 화장실 출입구 바로 맞은편 위치</span>
+              </div>
+              <div class="loc-item">
+                <i data-lucide="footprints" class="icon-xs"></i>
+                <span id="detail-flow-desc">제1전시장 서측 출구에서 도보 30초 거리</span>
+              </div>
+            </div>
+
+            <ul class="spec-list">
+              <li>
+                <span class="spec-label"><i data-lucide="maximize-2" class="icon-xs"></i> 부스 면적</span>
+                <strong class="spec-val" id="detail-size">20m × 15m (300㎡)</strong>
+              </li>
+              <li>
+                <span class="spec-label"><i data-lucide="zap" class="icon-xs"></i> 전력 · 네트워크</span>
+                <strong class="spec-val" id="detail-infra">고용량 50kW · 전용 광케이블</strong>
+              </li>
+              <li>
+                <span class="spec-label"><i data-lucide="gamepad-2" class="icon-xs"></i> 권장 운영 형태</span>
+                <strong class="spec-val" id="detail-recommend">대형 시연대 40석 + 대기 키오스크</strong>
+              </li>
+              <li>
+                <span class="spec-label"><i data-lucide="trending-down" class="icon-xs"></i> 예상 대기 분산</span>
+                <strong class="spec-val accent" id="detail-effect">제1전시장 대기 약 28% 분산</strong>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- Step 3: 배정 신청 확정 -->
+        <div class="step-block">
+          <div class="step-header">
+            <span class="step-num">STEP 3</span>
+            <h3>옥외 부스 배정 신청</h3>
+          </div>
+
+          <div class="summary-box">
+            <div class="summary-row">
+              <span>신청 기업</span>
+              <strong id="summary-company" class="text-muted">미입력</strong>
+            </div>
+            <div class="summary-row">
+              <span>지도 선택 구역</span>
+              <strong id="summary-slot" class="text-muted">지도에서 미선택</strong>
+            </div>
+          </div>
+
+          <button type="button" class="btn-primary" id="btn-submit-booking" disabled>
+            <span>선택한 위치로 배정 신청</span>
+            <i data-lucide="arrow-right" class="icon-sm"></i>
+          </button>
+          <p class="helper-note" id="submit-helper-text">기업명을 입력하고 지도에서 원하는 부스 위치를 클릭해주세요.</p>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- 배정 완료 결과 모달 -->
+  <div class="modal-backdrop hidden" id="result-modal">
+    <div class="modal-card">
+      <div class="modal-icon-wrap">
+        <i data-lucide="check-circle-2" class="icon-xl"></i>
+      </div>
+      <span class="modal-eyebrow">G-STAR 2026 옥외 전시장 배정 완료</span>
+      <h2 class="modal-title" id="modal-headline">OUT-01 구역 배정 확정</h2>
+      <p class="modal-desc">제1전시장 대형 부스 및 선택한 옥외 전시장 구역 배정이 완료되었습니다. 야외 체험존을 통해 대기 인원이 분산됩니다.</p>
+
+      <div class="modal-report">
+        <div class="report-item">
+          <span>배정 구역 및 위치</span>
+          <strong id="modal-slot-info">OUT-01 · 옥외 좌측 상단 구역</strong>
+        </div>
+        <div class="report-item">
+          <span>주변 동선 안내</span>
+          <strong id="modal-location-info">스타벅스·서측 출입구 맞은편</strong>
+        </div>
+        <div class="report-item">
+          <span>제1전시장 혼잡도 변화</span>
+          <strong class="text-success" id="modal-congestion-diff">92% → 78% (14%p 완화)</strong>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="btn-close-modal">지도에서 결과 보기</button>
+        <button type="button" class="btn-primary" id="btn-another-slot">다른 기업 추가 배정</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>
