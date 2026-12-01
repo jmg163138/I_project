@@ -5,11 +5,9 @@ const initialIndoorSlots = [
     shortTitle: '좌측 대형부스',
     name: '제1전시장 좌측 세로 대형부스',
     locationDesc: '제1전시장 서측 출입구 및 남자 화장실 라인 인접',
-    flowDesc: '서측 통로를 통해 옥외 전시장 좌측 구역과 연계 가능',
+    flowDesc: '서측 통로를 통해 옥외 전시장 좌측 구역과 인접 이동',
     size: '30m × 20m (600㎡)',
-    infra: '고용량 70kW · 전용 광케이블',
-    recommend: '메인 시연존 + 옥외 좌측 체험존 분할 운영',
-    effect: '옥외 체험존 연계 시 실내 대기 분산',
+    constraint: '부스 구조물 최대 높이 6m · 무주(기둥 없음)',
     status: 'available',
     company: null
   },
@@ -18,11 +16,9 @@ const initialIndoorSlots = [
     shortTitle: '상단 좌측 대형부스',
     name: '제1전시장 상단 좌측 대형부스',
     locationDesc: '제1전시장 북측 메인 라인 좌측 구역',
-    flowDesc: '입장 직후 시야에 들어오며 중앙/서측 통로와 연결',
+    flowDesc: '입장 직후 정면 시야 확보 · 서측/중앙 통로 접근 용이',
     size: '32m × 16m (512㎡)',
-    infra: '고용량 80kW · 전용 광케이블',
-    recommend: '대형 시연 부스 + 옥외 구역 대기 분산',
-    effect: '옥외 체험존 연계 시 실내 대기 분산',
+    constraint: '부스 구조물 최대 높이 6m · 무주(기둥 없음)',
     status: 'available',
     company: null
   },
@@ -31,11 +27,9 @@ const initialIndoorSlots = [
     shortTitle: '상단 중앙 대형부스',
     name: '제1전시장 상단 중앙 대형부스',
     locationDesc: '제1전시장 북측 정중앙 핵심 구역',
-    flowDesc: '전시장 중앙 축을 따라 옥외 중앙 광장과 직선 연결',
+    flowDesc: '전시장 중앙 축을 따라 DOWN IN·옥외 중앙 광장과 직선 연결',
     size: '36m × 18m (648㎡)',
-    infra: '고용량 100kW · 전용 광케이블',
-    recommend: '대표작 시연 + 옥외 메인존 분산 운영',
-    effect: '옥외 체험존 연계 시 실내 대기 분산',
+    constraint: '부스 구조물 최대 높이 6m · 양면 개방형 구조',
     status: 'available',
     company: null
   },
@@ -44,11 +38,9 @@ const initialIndoorSlots = [
     shortTitle: '상단 우측 대형부스',
     name: '제1전시장 상단 우측 대형부스',
     locationDesc: '제1전시장 북측 메인 라인 우측 구역',
-    flowDesc: '동측 통로 및 GS편의점·도피오 커피 라인과 연계',
+    flowDesc: '동측 통로 및 GS편의점·도피오 커피 방면 출구 인접',
     size: '32m × 16m (512㎡)',
-    infra: '고용량 80kW · 전용 광케이블',
-    recommend: '시연 부스 + 옥외 우측 구역 분산 운영',
-    effect: '옥외 체험존 연계 시 실내 대기 분산',
+    constraint: '부스 구조물 최대 높이 6m · 무주(기둥 없음)',
     status: 'available',
     company: null
   },
@@ -57,11 +49,9 @@ const initialIndoorSlots = [
     shortTitle: '우측 대형부스',
     name: '제1전시장 우측 세로 대형부스',
     locationDesc: '제1전시장 동측 APEC-ro 방면 외곽 구역',
-    flowDesc: '동측 출입구 및 옥외 전시장 우측 구역과 동선 연결',
+    flowDesc: '동측 출입구 및 옥외 전시장 우측 구역과 인접 이동',
     size: '30m × 20m (600㎡)',
-    infra: '고용량 70kW · 전용 광케이블',
-    recommend: '대형 체험존 + 옥외 동측 구역 분산',
-    effect: '옥외 체험존 연계 시 실내 대기 분산',
+    constraint: '부스 구조물 최대 높이 6m · 무주(기둥 없음)',
     status: 'available',
     company: null
   }
@@ -76,11 +66,9 @@ const initialOutdoorSlots = [
     y: 26,
     name: '옥외 전시장 좌측 상단 구역',
     locationDesc: '제1전시장 좌측 통로 및 남자 화장실·UP IN 연결선 인접',
-    flowDesc: '제1전시장 서측 동선에서 옥외 전시장으로 진입하는 구역',
+    flowDesc: '제1전시장 서측 출구에서 야외광장으로 진입하는 초입 구역',
     size: '20m × 15m (300㎡)',
-    infra: '고용량 50kW · 전용 광케이블',
-    recommend: '대형 시연대 40석 + 대기열 키오스크',
-    effect: '제1전시장 대기 약 28% 분산',
+    constraint: '야외 파빌리온 설치 가능 · 무대 음향 기준 준수',
     status: 'available',
     company: null
   },
@@ -91,11 +79,9 @@ const initialOutdoorSlots = [
     y: 22,
     name: '옥외 전시장 중앙 상단 구역',
     locationDesc: '제1전시장 DOWN IN 정면 · 중앙 연결 광장 라인',
-    flowDesc: '제1전시장에서 야외광장으로 내려오는 핵심 정면 구역',
+    flowDesc: '제1전시장 중앙 로비에서 내려오는 관람객 정면 노출 구역',
     size: '22m × 15m (330㎡)',
-    infra: '고용량 55kW · 전용 광케이블',
-    recommend: '메인 타이틀 대규모 체험존 48석',
-    effect: '제1전시장 대기 약 30% 분산',
+    constraint: '야외 파빌리온 설치 가능 · 중앙 보행로 이격 필수',
     status: 'available',
     company: null
   },
@@ -106,11 +92,9 @@ const initialOutdoorSlots = [
     y: 26,
     name: '옥외 전시장 우측 상단 구역',
     locationDesc: 'GS편의점·도피오 커피·동측 연결 통로 방향 인접',
-    flowDesc: '제1전시장 우측 부스 및 편의시설 이용객 동선과 연결',
+    flowDesc: '제1전시장 동측 출구 및 편의시설 이용객 동선 인접',
     size: '20m × 15m (300㎡)',
-    infra: '전력 45kW · 야외 전광판 연동',
-    recommend: '크로스 플랫폼 시연존 36석',
-    effect: '제1전시장 대기 약 25% 분산',
+    constraint: '야외 파빌리온 설치 가능 · 무대 음향 기준 준수',
     status: 'available',
     company: null
   },
@@ -121,11 +105,9 @@ const initialOutdoorSlots = [
     y: 76,
     name: '옥외 전시장 좌측 하단 구역',
     locationDesc: '옥외 전시장 남서측 외곽 구역',
-    flowDesc: '대기열을 길게 형성해도 통행 방해가 적은 독립 구역',
+    flowDesc: '외곽 대기 라인 확보가 유리하며 보행 간섭이 적은 구역',
     size: '20m × 14m (280㎡)',
-    infra: '전력 40kW · 전용 네트워크',
-    recommend: '신작 단독 체험관 + 스탬프 부스',
-    effect: '제1전시장 대기 약 22% 분산',
+    constraint: '야외 파빌리온 설치 가능 · 반입 차량 진입 용이',
     status: 'available',
     company: null
   },
@@ -136,11 +118,9 @@ const initialOutdoorSlots = [
     y: 76,
     name: '옥외 전시장 우측 하단 구역',
     locationDesc: '옥외 전시장 남동측 · APEC-ro 방면 인접 구역',
-    flowDesc: '야외 특설 이벤트 및 관람객 체류 분산에 유리한 위치',
+    flowDesc: '야외 광장 남동측 개방 구역 · 단독 대기열 구성 가능',
     size: '20m × 14m (280㎡)',
-    infra: '전력 40kW · 와이파이 6E 지원',
-    recommend: '야외 이벤트 무대 + 시연 부스 32석',
-    effect: '제1전시장 대기 약 21% 분산',
+    constraint: '야외 파빌리온 설치 가능 · 반입 차량 진입 용이',
     status: 'available',
     company: null
   }
@@ -177,7 +157,7 @@ function findSlotByTarget(target) {
   return outdoorSlots.find(s => s.id === target.id) || null;
 }
 
-// 우측 상세 패널 업데이트
+// 우측 상세 패널 업데이트 (면적 + 주변 동선 + 현장 특이사항)
 function renderDetailPanel() {
   const slot = findSlotByTarget(activeInspectTarget);
   if (!slot) {
@@ -195,9 +175,7 @@ function renderDetailPanel() {
   document.getElementById('detail-location-desc').textContent = slot.locationDesc;
   document.getElementById('detail-flow-desc').textContent = slot.flowDesc;
   document.getElementById('detail-size').textContent = slot.size;
-  document.getElementById('detail-infra').textContent = slot.infra;
-  document.getElementById('detail-recommend').textContent = slot.recommend;
-  document.getElementById('detail-effect').textContent = slot.effect;
+  document.getElementById('detail-constraint').textContent = slot.constraint;
 
   const chip = document.getElementById('detail-status-chip');
   if (isOccupied) {

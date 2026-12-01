@@ -10,7 +10,6 @@
   --primary: #2563eb;
   --primary-hover: #1d4ed8;
   --primary-soft: #eff6ff;
-  --danger: #ef4444;
   --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
   --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.16);
   --radius-lg: 16px;
@@ -224,7 +223,6 @@ body {
   box-shadow: 0 0 0 1px #334155;
 }
 
-.text-success { color: #059669; }
 .text-muted { color: var(--text-muted); }
 
 /* 코드로 구현한 실제 지도 캔버스 */
@@ -748,16 +746,13 @@ body {
   align-items: center;
   gap: 5px;
   color: var(--text-secondary);
+  flex-shrink: 0;
 }
 
 .spec-val {
   color: var(--text-main);
   font-weight: 600;
   text-align: right;
-}
-
-.spec-val.accent {
-  color: #059669;
 }
 
 .summary-box {

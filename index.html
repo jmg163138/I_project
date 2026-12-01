@@ -134,7 +134,7 @@
               <div class="outdoor-slots-canvas" id="outdoor-slots-canvas"></div>
             </div>
 
-            <!-- 지도 하단 잔여 구역 상태 바 (실시간 혼잡도 제거) -->
+            <!-- 지도 하단 잔여 구역 상태 바 -->
             <div class="map-status-strip">
               <span>사전 부스 배정 안내: 옥내 대형부스 1곳 + 옥외 전시장 1곳 필수 선택</span>
               <span>옥외 전시장 잔여: <strong id="strip-remaining">5</strong> / 5곳</span>
@@ -166,7 +166,7 @@
 
         <hr class="divider" />
 
-        <!-- Step 2: 지도에서 선택한 실내/옥외 자리 정보 -->
+        <!-- Step 2: 지도에서 선택한 실내/옥외 자리 정보 (실무 기준 핵심 정보만 유지) -->
         <div class="step-block">
           <div class="step-header">
             <span class="step-num">STEP 2</span>
@@ -200,20 +200,12 @@
 
             <ul class="spec-list">
               <li>
-                <span class="spec-label"><i data-lucide="maximize-2" class="icon-xs"></i> 부스 면적</span>
+                <span class="spec-label"><i data-lucide="maximize-2" class="icon-xs"></i> 부스 면적 · 규격</span>
                 <strong class="spec-val" id="detail-size">30m × 20m (600㎡)</strong>
               </li>
               <li>
-                <span class="spec-label"><i data-lucide="zap" class="icon-xs"></i> 전력 · 네트워크</span>
-                <strong class="spec-val" id="detail-infra">고용량 80kW · 전용 광케이블</strong>
-              </li>
-              <li>
-                <span class="spec-label"><i data-lucide="gamepad-2" class="icon-xs"></i> 권장 운영 형태</span>
-                <strong class="spec-val" id="detail-recommend">메인 시연존 + 대기열 관리</strong>
-              </li>
-              <li>
-                <span class="spec-label"><i data-lucide="trending-down" class="icon-xs"></i> 운영 효과</span>
-                <strong class="spec-val accent" id="detail-effect">옥외 체험존 연계 시 대기 분산</strong>
+                <span class="spec-label"><i data-lucide="info" class="icon-xs"></i> 설치 · 현장 특이사항</span>
+                <strong class="spec-val" id="detail-constraint">구조물 최대 높이 6m · 기둥 없음</strong>
               </li>
             </ul>
           </div>
