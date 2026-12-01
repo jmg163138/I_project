@@ -157,7 +157,7 @@ function findSlotByTarget(target) {
   return outdoorSlots.find(s => s.id === target.id) || null;
 }
 
-// 우측 상세 패널 업데이트 (면적 + 주변 동선 + 현장 특이사항)
+// 우측 상세 패널 업데이트
 function renderDetailPanel() {
   const slot = findSlotByTarget(activeInspectTarget);
   if (!slot) {
@@ -249,7 +249,7 @@ function renderIndoorSlots() {
 
     const statusLabel = isOccupied
       ? slot.company
-      : (isSelected ? '✓ 선택됨' : '클릭 선택');
+      : (isSelected ? '✓ 선택됨' : '선택 가능');
 
     btn.innerHTML = `
       <span class="indoor-slot-code">${slot.id}</span>
@@ -258,7 +258,7 @@ function renderIndoorSlots() {
     `;
 
     btn.onmouseenter = () => {
-      const stateTxt = isOccupied ? `[${slot.company} 배정 완료]` : '[배정 가능 · 클릭 선택]';
+      const stateTxt = isOccupied ? `[${slot.company} 배정 완료]` : '[선택 가능 · 클릭 선택]';
       previewBarTextEl.textContent = `${slot.id} ${stateTxt} ${slot.name} — ${slot.locationDesc}`;
     };
 
@@ -305,7 +305,7 @@ function renderOutdoorSlots() {
     `;
 
     btn.addEventListener('mouseenter', () => {
-      const stateTxt = isOccupied ? `[${slot.company} 배정 완료]` : '[배정 가능 · 클릭 선택]';
+      const stateTxt = isOccupied ? `[${slot.company} 배정 완료]` : '[선택 가능 · 클릭 선택]';
       previewBarTextEl.textContent = `${slot.id} ${stateTxt} ${slot.name} — ${slot.locationDesc}`;
     });
 
