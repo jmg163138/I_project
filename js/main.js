@@ -81,7 +81,6 @@ const initialOutdoorSlots = [
     infra: '고용량 50kW · 전용 광케이블',
     recommend: '대형 시연대 40석 + 대기열 키오스크',
     effect: '제1전시장 대기 약 28% 분산',
-    reduction: 28,
     status: 'available',
     company: null
   },
@@ -97,7 +96,6 @@ const initialOutdoorSlots = [
     infra: '고용량 55kW · 전용 광케이블',
     recommend: '메인 타이틀 대규모 체험존 48석',
     effect: '제1전시장 대기 약 30% 분산',
-    reduction: 30,
     status: 'available',
     company: null
   },
@@ -113,7 +111,6 @@ const initialOutdoorSlots = [
     infra: '전력 45kW · 야외 전광판 연동',
     recommend: '크로스 플랫폼 시연존 36석',
     effect: '제1전시장 대기 약 25% 분산',
-    reduction: 25,
     status: 'available',
     company: null
   },
@@ -129,7 +126,6 @@ const initialOutdoorSlots = [
     infra: '전력 40kW · 전용 네트워크',
     recommend: '신작 단독 체험관 + 스탬프 부스',
     effect: '제1전시장 대기 약 22% 분산',
-    reduction: 22,
     status: 'available',
     company: null
   },
@@ -145,7 +141,6 @@ const initialOutdoorSlots = [
     infra: '전력 40kW · 와이파이 6E 지원',
     recommend: '야외 이벤트 무대 + 시연 부스 32석',
     effect: '제1전시장 대기 약 21% 분산',
-    reduction: 21,
     status: 'available',
     company: null
   }
@@ -163,7 +158,6 @@ const slotsCanvasEl = document.getElementById('outdoor-slots-canvas');
 const indoorRemainingEl = document.getElementById('indoor-remaining-count');
 const outdoorRemainingEl = document.getElementById('outdoor-remaining-count');
 const stripRemainingEl = document.getElementById('strip-remaining');
-const congestionTextEl = document.getElementById('indoor-congestion-text');
 const previewBarTextEl = document.getElementById('preview-bar-text');
 const emptyDetailEl = document.getElementById('slot-detail-empty');
 const detailCardEl = document.getElementById('slot-detail-card');
@@ -181,25 +175,6 @@ function findSlotByTarget(target) {
     return indoorSlots.find(s => s.id === target.id) || null;
   }
   return outdoorSlots.find(s => s.id === target.id) || null;
-}
-
-// 실시간 제1전시장 혼잡도 계산
-function calculateCongestion() {
-  const occupiedOutdoor = outdoorSlots.filter(s => s.status === 'occupied').length;
-  const baseCongestion = 92 - occupiedOutdoor * 11;
-  const previewOut = outdoorSlots.find(s => s.id === selectedOutdoorId && s.status === 'available');
-  const previewReduction = previewOut ? Math.round(previewOut.reduction * 0.4) : 0;
-  const finalPercent = Math.max(37, baseCongestion - previewReduction);
-
-  congestionTextEl.textContent = `${finalPercent}%`;
-  if (finalPercent >= 70) {
-    congestionTextEl.className = 'text-danger';
-  } else if (finalPercent >= 55) {
-    congestionTextEl.className = 'text-warning';
-  } else {
-    congestionTextEl.className = 'text-success';
-  }
-  return finalPercent;
 }
 
 // 우측 상세 패널 업데이트
@@ -234,7 +209,7 @@ function renderDetailPanel() {
   }
 }
 
-// STEP 3 요약 및 신청 버튼 상태 갱신 (옥내 + 옥외 둘 다 선택 필수!)
+// STEP 3 요약 및 신청 버튼 상태 갱신 (옥내 + 옥외 둘 다 선택 필수)
 function updateActionState() {
   const hasCompany = selectedCompany.length > 0;
   const inSlot = indoorSlots.find(s => s.id === selectedIndoorId && s.status === 'available');
@@ -382,7 +357,6 @@ function renderAll() {
   renderIndoorSlots();
   renderOutdoorSlots();
   renderDetailPanel();
-  calculateCongestion();
   updateActionState();
 }
 
@@ -398,8 +372,6 @@ submitBtnEl.addEventListener('click', () => {
   const inSlot = indoorSlots.find(s => s.id === selectedIndoorId && s.status === 'available');
   const outSlot = outdoorSlots.find(s => s.id === selectedOutdoorId && s.status === 'available');
   if (!inSlot || !outSlot) return;
-
-  const beforePercent = calculateCongestion();
 
   inSlot.status = 'occupied';
   inSlot.company = selectedCompany;
@@ -417,13 +389,10 @@ submitBtnEl.addEventListener('click', () => {
   selectedCompany = '';
   customInputEl.value = '';
 
-  const afterPercent = calculateCongestion();
-
   document.getElementById('modal-headline').textContent = `${bookedCompanyName} 옥내 · 옥외 배정 확정`;
   document.getElementById('modal-company-info').textContent = bookedCompanyName;
   document.getElementById('modal-indoor-info').textContent = bookedIndoorText;
   document.getElementById('modal-outdoor-info').textContent = bookedOutdoorText;
-  document.getElementById('modal-congestion-diff').textContent = `${beforePercent}% → ${afterPercent}% (${Math.max(5, beforePercent - afterPercent)}%p 완화)`;
 
   renderAll();
   resultModalEl.classList.remove('hidden');
